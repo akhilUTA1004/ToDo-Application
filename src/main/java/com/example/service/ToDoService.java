@@ -1,9 +1,9 @@
 package com.example.service;
 
+import com.example.entity.ToDo;
+import com.example.repository.ToDoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.example.repository.ToDoRepository;
-import com.example.entity.ToDo;
 
 import java.util.List;
 

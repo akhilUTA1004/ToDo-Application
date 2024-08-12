@@ -1,9 +1,9 @@
 package com.example.controller;
 
+import com.example.entity.ToDo;
+import com.example.service.ToDoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.example.service.ToDoService;
-import com.example.entity.ToDo;
 
 import java.util.List;
 
@@ -14,28 +14,33 @@ public class ToDoController {
     @Autowired
     private ToDoService toDoService;
 
-    @GetMapping
-    public List<ToDo> getAllToDos() {
+    @GetMapping("/test")
+    private String testEndpoint() {
+        return "Test Endpoint is working!";
+    } 
+
+    @GetMapping()
+    private List<ToDo> getAllToDos() {
         return toDoService.getAllToDos();
     }
 
     @GetMapping("/{id}")
-    public ToDo getToDoById(@PathVariable Long id) {
+    private ToDo getToDoById(@PathVariable Long id) {
         return toDoService.getToDoById(id);
     }
 
     @PostMapping
-    public ToDo createToDo(@RequestBody ToDo toDo) {
+    private ToDo createToDo(@RequestBody ToDo toDo) {
         return toDoService.createToDo(toDo);
     }
 
     @PutMapping("/{id}")
-    public ToDo updateToDo(@PathVariable Long id, @RequestBody ToDo toDo) {
+    private ToDo updateToDo(@PathVariable Long id, @RequestBody ToDo toDo) {
         return toDoService.updateToDo(id, toDo);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteToDoById(@PathVariable Long id) {
+    private void deleteToDoById(@PathVariable Long id) {
         toDoService.deleteToDoById(id);
     }
 }
