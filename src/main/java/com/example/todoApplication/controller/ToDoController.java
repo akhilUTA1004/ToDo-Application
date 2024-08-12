@@ -1,7 +1,7 @@
-package com.example.controller;
+package com.example.todoApplication.controller;
 
-import com.example.entity.ToDo;
-import com.example.service.ToDoService;
+import com.example.todoApplication.entity.ToDo;
+import com.example.todoApplication.service.ToDoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,13 +11,16 @@ import java.util.List;
 @RequestMapping("/todos")
 public class ToDoController {
 
-    @Autowired
-    private ToDoService toDoService;
+    private final ToDoService toDoService;
+
+    public ToDoController(ToDoService toDoService) {
+        this.toDoService = toDoService;
+    }
 
     @GetMapping("/test")
     private String testEndpoint() {
         return "Test Endpoint is working!";
-    } 
+    }
 
     @GetMapping()
     private List<ToDo> getAllToDos() {
