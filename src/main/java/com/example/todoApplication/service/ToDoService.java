@@ -2,7 +2,6 @@ package com.example.todoApplication.service;
 
 import com.example.todoApplication.entity.ToDo;
 import com.example.todoApplication.repository.ToDoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -41,6 +40,26 @@ public class ToDoService {
 
     public void deleteToDoById(Long id) {
         toDoRepository.deleteById(id);
+    }
+
+    public boolean existsById(Long id) {
+        return toDoRepository.existsById(id);
+    }
+
+    public void deleteAllToDos() {
+        toDoRepository.deleteAll();
+    }
+
+    public long getSize() {
+        return toDoRepository.count();
+    }
+
+    public List<ToDo> findCompletedToDos() {
+        return toDoRepository.findByCompleted(true);
+    }
+
+    public List<ToDo> findNotCompletedToDos() {
+        return toDoRepository.findByCompleted(false);
     }
 }
 
