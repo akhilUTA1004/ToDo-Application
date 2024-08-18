@@ -30,7 +30,7 @@ public class ToDoControllerTest {
     @LocalServerPort
     private int port;
 
-    @Value("classpath:JSONFiles/ToDoList.json")
+    @Value("classpath:JSONFiles/10ToDoList.json")
     private Resource resource;
 
     @Autowired
@@ -77,7 +77,7 @@ public class ToDoControllerTest {
         assertSingleRecord(requestBody, response);
 
         // check using GetByID
-        String getByIdURL = "http://localhost:" + port + "/todos/get?id=" + response.getBody().getId();
+        String getByIdURL = "http://localhost:" + port + "/todos/get?id=" + Objects.requireNonNull(response.getBody()).getId();
         ResponseEntity<ToDo> getByIdResponse = restTemplate.getForEntity(getByIdURL, ToDo.class);
         assertSingleRecord(requestBody, getByIdResponse);
     }
@@ -97,7 +97,7 @@ public class ToDoControllerTest {
 
     @Test
     void updateExistingToDoRecord() throws IOException {
-        // creae a record in DB
+        // create a record in DB
         String url = "http://localhost:" + port + "/todos/create";
         ToDo requestBody = getToDoList().getFirst();
         ResponseEntity<ToDo> response = restTemplate.postForEntity(url, requestBody, ToDo.class);

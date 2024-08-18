@@ -1,0 +1,502 @@
+[
+  {
+    "title": "Buy groceries",
+    "description": "Buy milk, eggs, and bread from the supermarket",
+    "completed": false
+  },
+  {
+    "title": "Complete project report",
+    "description": "Finish the project report and submit it by end of the week",
+    "completed": true
+  },
+  {
+    "title": "Read a book",
+    "description": "Read 'The Great Gatsby' by F. Scott Fitzgerald",
+    "completed": false
+  },
+  {
+    "title": "Morning exercise",
+    "description": "Complete a 30-minute morning workout session",
+    "completed": true
+  },
+  {
+    "title": "Grocery shopping",
+    "description": "Pick up vegetables and fruits from the local market",
+    "completed": false
+  },
+  {
+    "title": "Clean the house",
+    "description": "Vacuum the living room and dust the furniture",
+    "completed": true
+  },
+  {
+    "title": "Pay utility bills",
+    "description": "Pay electricity, water, and internet bills online",
+    "completed": false
+  },
+  {
+    "title": "Watch a movie",
+    "description": "Watch the latest action movie on Netflix",
+    "completed": true
+  },
+  {
+    "title": "Cook dinner",
+    "description": "Prepare pasta and garlic bread for dinner",
+    "completed": false
+  },
+  {
+    "title": "Attend meeting",
+    "description": "Join the team meeting at 10 AM",
+    "completed": true
+  },
+  {
+    "title": "Call the doctor",
+    "description": "Schedule a regular check-up appointment",
+    "completed": false
+  },
+  {
+    "title": "Walk the dog",
+    "description": "Take the dog for a walk in the park",
+    "completed": true
+  },
+  {
+    "title": "Plan weekend trip",
+    "description": "Plan a weekend trip to the mountains",
+    "completed": false
+  },
+  {
+    "title": "Organize workspace",
+    "description": "Clean and arrange the desk in the home office",
+    "completed": true
+  },
+  {
+    "title": "Water the plants",
+    "description": "Water the indoor plants in the living room",
+    "completed": false
+  },
+  {
+    "title": "Write blog post",
+    "description": "Write a new blog post about the latest tech trends",
+    "completed": true
+  },
+  {
+    "title": "Bake a cake",
+    "description": "Bake a chocolate cake for the family",
+    "completed": false
+  },
+  {
+    "title": "Do the laundry",
+    "description": "Wash and fold the laundry",
+    "completed": true
+  },
+  {
+    "title": "Study for exam",
+    "description": "Prepare for the upcoming math exam",
+    "completed": false
+  },
+  {
+    "title": "Visit grandparents",
+    "description": "Spend time with grandparents over the weekend",
+    "completed": true
+  },
+  {
+    "title": "Fix the faucet",
+    "description": "Repair the leaking faucet in the kitchen",
+    "completed": false
+  },
+  {
+    "title": "Update resume",
+    "description": "Update the resume with recent job experiences",
+    "completed": true
+  },
+  {
+    "title": "Meal prep",
+    "description": "Prepare meals for the upcoming week",
+    "completed": false
+  },
+  {
+    "title": "Read emails",
+    "description": "Check and respond to work emails",
+    "completed": true
+  },
+  {
+    "title": "Plan birthday party",
+    "description": "Organize the birthday party for a friend",
+    "completed": false
+  },
+  {
+    "title": "Exercise",
+    "description": "Complete a 30-minute workout session",
+    "completed": true
+  },
+  {
+    "title": "Review project plan",
+    "description": "Go over the project plan for the upcoming sprint",
+    "completed": false
+  },
+  {
+    "title": "Grocery shopping",
+    "description": "Buy ingredients for the week’s meals",
+    "completed": true
+  },
+  {
+    "title": "Write report",
+    "description": "Prepare the monthly performance report",
+    "completed": false
+  },
+  {
+    "title": "Morning meditation",
+    "description": "Spend 15 minutes meditating in the morning",
+    "completed": true
+  },
+  {
+    "title": "Schedule dentist appointment",
+    "description": "Book a check-up appointment with the dentist",
+    "completed": false
+  },
+  {
+    "title": "Clean the car",
+    "description": "Wash and vacuum the car interior",
+    "completed": true
+  },
+  {
+    "title": "Organize photos",
+    "description": "Sort and organize digital photos from the vacation",
+    "completed": false
+  },
+  {
+    "title": "Pay credit card bill",
+    "description": "Pay the outstanding balance on the credit card",
+    "completed": true
+  },
+  {
+    "title": "Call customer service",
+    "description": "Resolve the issue with the internet connection",
+    "completed": false
+  },
+  {
+    "title": "Plan workout routine",
+    "description": "Create a new workout routine for the month",
+    "completed": true
+  },
+  {
+    "title": "Write thank you notes",
+    "description": "Send thank you notes to colleagues after the event",
+    "completed": false
+  },
+  {
+    "title": "Order office supplies",
+    "description": "Replenish office supplies like paper and pens",
+    "completed": true
+  },
+  {
+    "title": "Pick up dry cleaning",
+    "description": "Collect clothes from the dry cleaner",
+    "completed": false
+  },
+  {
+    "title": "Update blog",
+    "description": "Post a new entry on the personal blog",
+    "completed": true
+  },
+  {
+    "title": "Visit the library",
+    "description": "Return books and borrow new ones from the library",
+    "completed": false
+  },
+  {
+    "title": "Organize garage",
+    "description": "Clean and declutter the garage",
+    "completed": true
+  },
+  {
+    "title": "Prepare presentation",
+    "description": "Create slides for the upcoming meeting",
+    "completed": false
+  },
+  {
+    "title": "Buy birthday gift",
+    "description": "Purchase a gift for a friend’s birthday",
+    "completed": true
+  },
+  {
+    "title": "Paint the living room",
+    "description": "Repaint the living room walls",
+    "completed": false
+  },
+  {
+    "title": "Attend webinar",
+    "description": "Join an online webinar on software development",
+    "completed": true
+  },
+  {
+    "title": "Meal planning",
+    "description": "Plan meals for the upcoming week",
+    "completed": false
+  },
+  {
+    "title": "Submit expenses",
+    "description": "Submit the expense report for the month",
+    "completed": true
+  },
+  {
+    "title": "Practice coding",
+    "description": "Spend an hour practicing coding problems",
+    "completed": false
+  },
+  {
+    "title": "Buy new shoes",
+    "description": "Order a pair of running shoes online",
+    "completed": true
+  },
+  {
+    "title": "Check on elderly neighbor",
+    "description": "Visit the elderly neighbor to see if they need help",
+    "completed": false
+  },
+  {
+    "title": "Organize bookshelf",
+    "description": "Sort and arrange books on the bookshelf",
+    "completed": true
+  },
+  {
+    "title": "Write cover letter",
+    "description": "Draft a cover letter for a job application",
+    "completed": false
+  },
+  {
+    "title": "Plan a date night",
+    "description": "Organize a date night with a partner",
+    "completed": true
+  },
+  {
+    "title": "Update software",
+    "description": "Install the latest updates on the computer",
+    "completed": false
+  },
+  {
+    "title": "Fix bicycle",
+    "description": "Repair the flat tire on the bicycle",
+    "completed": true
+  },
+  {
+    "title": "Create budget plan",
+    "description": "Set up a budget plan for the next quarter",
+    "completed": false
+  },
+  {
+    "title": "Attend yoga class",
+    "description": "Join the evening yoga session at the gym",
+    "completed": true
+  },
+  {
+    "title": "Plan family vacation",
+    "description": "Discuss and finalize plans for the family vacation",
+    "completed": false
+  },
+  {
+    "title": "Organize kitchen",
+    "description": "Rearrange the kitchen cabinets and drawers",
+    "completed": true
+  },
+  {
+    "title": "Backup files",
+    "description": "Create a backup of important files and documents",
+    "completed": false
+  },
+  {
+    "title": "Walk in the park",
+    "description": "Take a walk in the park in the evening",
+    "completed": true
+  },
+  {
+    "title": "Clean the fridge",
+    "description": "Remove expired items and clean the fridge",
+    "completed": false
+  },
+  {
+    "title": "Read news articles",
+    "description": "Read the latest news articles online",
+    "completed": true
+  },
+  {
+    "title": "Update phone apps",
+    "description": "Update the apps on the smartphone",
+    "completed": false
+  },
+  {
+    "title": "Buy groceries",
+    "description": "Restock the pantry with essential items",
+    "completed": true
+  },
+  {
+    "title": "Create photo album",
+    "description": "Organize vacation photos into an album",
+    "completed": false
+  },
+  {
+    "title": "Write a poem",
+    "description": "Compose a short poem",
+    "completed": true
+  },
+  {
+    "title": "Research new hobby",
+    "description": "Look into taking up a new hobby",
+    "completed": false
+  },
+  {
+    "title": "Schedule hair appointment",
+    "description": "Book an appointment at the hair salon",
+    "completed": true
+  },
+  {
+    "title": "Pay phone bill",
+    "description": "Pay the monthly phone bill",
+    "completed": false
+  },
+  {
+    "title": "Attend networking event",
+    "description": "Go to the local business networking event",
+    "completed": true
+  },
+  {
+    "title": "Organize closet",
+    "description": "Sort clothes and organize the closet",
+    "completed": false
+  },
+  {
+    "title": "Prepare tax documents",
+    "description": "Gather and organize tax-related documents",
+    "completed": true
+  },
+  {
+    "title": "Take car for servicing",
+    "description": "Schedule and take the car for servicing",
+    "completed": false
+  },
+  {
+    "title": "Review insurance policy",
+    "description": "Review the terms of the current insurance policy",
+    "completed": true
+  },
+  {
+    "title": "Organize a picnic",
+    "description": "Plan a picnic with friends at the park",
+    "completed": false
+  },
+  {
+    "title": "Bake cookies",
+    "description": "Bake a batch of chocolate chip cookies",
+    "completed": true
+  },
+  {
+    "title": "Buy office chair",
+    "description": "Purchase a new office chair for the home office",
+    "completed": false
+  },
+  {
+    "title": "Read a journal",
+    "description": "Read an article from a professional journal",
+    "completed": true
+  },
+  {
+    "title": "Clean the backyard",
+    "description": "Rake the leaves and clean the backyard",
+    "completed": false
+  },
+  {
+    "title": "Set up a new computer",
+    "description": "Install and configure the new computer",
+    "completed": true
+  },
+  {
+    "title": "Write a letter",
+    "description": "Write a letter to an old friend",
+    "completed": false
+  },
+  {
+    "title": "Attend art class",
+    "description": "Join the local art class in the evening",
+    "completed": true
+  },
+  {
+    "title": "Meditate",
+    "description": "Spend 20 minutes meditating before bed",
+    "completed": false
+  },
+  {
+    "title": "Organize office",
+    "description": "Tidy up and organize the home office",
+    "completed": true
+  },
+  {
+    "title": "Review bank statements",
+    "description": "Go over the monthly bank statements",
+    "completed": false
+  },
+  {
+    "title": "Plan holiday party",
+    "description": "Organize the upcoming holiday party",
+    "completed": true
+  },
+  {
+    "title": "Go for a run",
+    "description": "Complete a 5K run in the morning",
+    "completed": false
+  },
+  {
+    "title": "Create a budget",
+    "description": "Plan the budget for the next month",
+    "completed": true
+  },
+  {
+    "title": "Learn a new recipe",
+    "description": "Try cooking a new dish for dinner",
+    "completed": false
+  },
+  {
+    "title": "Renew gym membership",
+    "description": "Renew the annual gym membership",
+    "completed": true
+  },
+  {
+    "title": "Organize family photos",
+    "description": "Sort and label the old family photos",
+    "completed": false
+  },
+  {
+    "title": "Schedule car maintenance",
+    "description": "Book an appointment for car maintenance",
+    "completed": true
+  },
+  {
+    "title": "Write a review",
+    "description": "Write a review for the local restaurant",
+    "completed": false
+  },
+  {
+    "title": "Plan a road trip",
+    "description": "Map out a route for the weekend road trip",
+    "completed": true
+  },
+  {
+    "title": "Clean up desktop",
+    "description": "Organize the files and folders on the computer desktop",
+    "completed": false
+  },
+  {
+    "title": "Study a new language",
+    "description": "Spend 30 minutes learning a new language on Duolingo",
+    "completed": false
+  },
+  {
+    "title": "Volunteer at a local shelter",
+    "description": "Sign up to volunteer at the animal shelter this weekend",
+    "completed": true
+  },
+  {
+    "title": "Paint a picture",
+    "description": "Create a new painting with watercolors",
+    "completed": false
+  }
+]

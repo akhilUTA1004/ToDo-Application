@@ -61,5 +61,37 @@ public class ToDoService {
     public List<ToDo> findNotCompletedToDos() {
         return toDoRepository.findByCompleted(false);
     }
+
+    public ToDo findByTitleAndDescriptionAndCompleted(ToDo toDo) {
+        String title = toDo.getTitle();
+        String description = toDo.getDescription();
+        boolean completed = toDo.isCompleted();
+        return toDoRepository.findByTitleAndDescriptionAndCompleted(title, description, completed);
+    }
+
+    public List<Long> findByAllId() {
+        return toDoRepository.findAll().stream()
+                .map(ToDo::getId)
+                .toList();
+    }
+
+    public Long findRecentId() {
+        return toDoRepository.findAll().stream()
+                .map(ToDo::getId)
+                .max(Long::compareTo)
+                .orElse(null);
+    }
+
+    public Long findRecentId2() {
+        return toDoRepository.findFirstByOrderByIdDesc().getId();
+    }
+
+    public Long findRecentIdByQuery() {
+        return toDoRepository.findRecentIdByQuery();
+    }
+
+    public ToDo findRecentToDoByQuery() {
+        return toDoRepository.findRecentToDoByQuery();
+    }
 }
 

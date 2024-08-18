@@ -8,9 +8,9 @@
         <version>3.3.2</version>
     </parent>
     <groupId>com.example</groupId>
-    <artifactId>com.example.ToDoApplication</artifactId>
+    <artifactId>todo-application</artifactId>
     <version>1.0.1</version>
-    <name>ToDoApplication</name>
+    <name>ToDo Application</name>
     <description>A sample TODO Application using SpringBoot</description>
     <properties>
         <java.version>21</java.version>
@@ -51,6 +51,12 @@
             <artifactId>jackson-databind</artifactId>
             <version>2.15.2</version>
         </dependency>
+
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.42.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -65,6 +71,15 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.3.1</version>
+                <configuration>
+                    <source>21</source> <!-- Set to your Java version -->
                 </configuration>
             </plugin>
         </plugins>
