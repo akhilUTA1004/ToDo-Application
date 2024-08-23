@@ -54,11 +54,11 @@ public class ToDoService {
         return toDoRepository.count();
     }
 
-    public List<ToDo> findCompletedToDos() {
+    public List<ToDo> findCompleted() {
         return toDoRepository.findByCompleted(true);
     }
 
-    public List<ToDo> findNotCompletedToDos() {
+    public List<ToDo> findNotCompleted() {
         return toDoRepository.findByCompleted(false);
     }
 

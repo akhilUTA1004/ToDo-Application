@@ -10,6 +10,8 @@ import java.util.List;
 @Builder
 public class Response {
     private Long size;
+    private Long totalSize;
+    private Long contentSize;
     private ToDo toDo;
     private List<ToDo> todos;
     private List<Long> ids;

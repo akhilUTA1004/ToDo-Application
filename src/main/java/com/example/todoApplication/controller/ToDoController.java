@@ -44,6 +44,14 @@ public class ToDoController {
                 .build();
     }
 
+//    @GetMapping("/get")
+//    private Response getCompleted(@RequestParam boolean isCompleted) {
+//        return Response.builder()
+//                .size(toDoService.getSize())
+//                .todos(toDoService.findCompleted())
+//                .build();
+//    }
+
     @PostMapping("/create")
     private Response createToDo(@RequestBody ToDo toDo) {
         ToDo createdToDo = toDoService.createToDo(toDo); // call a service to create the todo record.
@@ -104,15 +112,5 @@ public class ToDoController {
                 .size(toDoService.getSize())
                 .build();
     }
-
-    @GetMapping("/getAllIds")
-    private Response getAllIds() {
-        return Response.builder()
-                .size(toDoService.getSize())
-                .ids(toDoService.findByAllId())
-                .build();
-    }
-
-    //TODO: sort all completed/not completed, mark as completed/not completed through API Call
 }
 
