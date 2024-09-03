@@ -34,6 +34,14 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Auto Restart Spring Server -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- H2 DB JDBC Driver -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
@@ -53,12 +61,12 @@
             <version>2.15.2</version>
         </dependency>
 
+        <!-- PostgreSQL JDBC Driver -->
         <dependency>
-            <groupId>org.hibernate</groupId>
-            <artifactId>hibernate-core</artifactId>
-            <version>6.6.0.Final</version>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.2</version>
         </dependency>
-
     </dependencies>
 
     <build>
