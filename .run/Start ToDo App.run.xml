@@ -1,9 +1,0 @@
-<component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Start ToDo App" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
-    <module name="com.example.ToDoApplication" />
-    <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.todoApplication.ToDoApplication" />
-    <method v="2">
-      <option name="Make" enabled="true" />
-    </method>
-  </configuration>
-</component>
