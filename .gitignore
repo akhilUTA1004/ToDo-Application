@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Ignoring all the folder starting with '.' ###
+.[a-zA-Z0-9]*/

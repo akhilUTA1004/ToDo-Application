@@ -22,11 +22,13 @@ public class ToDoController {
         this.toDoService = toDoService;
     }
 
+    // test server connectivity
     @GetMapping("/test")
     private String testEndpoint() {
         return "Test Endpoint is working!";
     }
 
+    // get all items
     @GetMapping("/getAll")
     private Response getAllToDos() {
         return Response.builder()
@@ -36,6 +38,7 @@ public class ToDoController {
 
     }
 
+    // get item by id
     @GetMapping("/get")
     private Response getToDoById(@RequestParam Long id) {
         return Response.builder()
@@ -44,18 +47,26 @@ public class ToDoController {
                 .build();
     }
 
-//    @GetMapping("/get")
-//    private Response getCompleted(@RequestParam boolean isCompleted) {
-//        return Response.builder()
-//                .size(toDoService.getSize())
-//                .todos(toDoService.findCompleted())
-//                .build();
-//    }
+    // complete item
+    @GetMapping("/getCompleted")
+    private Response getCompleted(@RequestParam boolean isCompleted) {
+        if(isCompleted)
+            return Response.builder()
+                .size(toDoService.getSize())
+                .todos(toDoService.findCompleted())
+                .build();
+        return Response.builder()
+                .size(toDoService.getSize())
+                .todos(toDoService.findNotCompleted())
+                .build();
+    }
 
+    // add a item to list
     @PostMapping("/create")
     private Response createToDo(@RequestBody ToDo toDo) {
         ToDo createdToDo = toDoService.createToDo(toDo); // call a service to create the todo record.
 
+        //testing JPA limits
         Long id = switch ((new Random()).nextInt(1, 6)) {
             case 1 -> toDoService.findRecentIdByQuery();
             case 2 -> toDoService.findRecentToDoByQuery().getId();
@@ -75,6 +86,7 @@ public class ToDoController {
                 .build();
     }
 
+    // add multiple items to list
     @PostMapping("/createMultipleToDos")
     private List<ToDo> createdMultipleToDos(@RequestBody List<ToDo> toDoList) {
         List<ToDo> updatedToDos = new ArrayList<>();
@@ -83,33 +95,47 @@ public class ToDoController {
         return updatedToDos;
     }
 
+    // update item
     @PutMapping("/update")
     private ToDo updateToDo(@RequestParam Long id, @RequestBody ToDo toDo) {
         return toDoService.updateToDo(id, toDo);
     }
 
+    // delete item by id
     @DeleteMapping("/delete")
     private ResponseEntity<String> deleteToDoById(@RequestParam Long id) {
         if (toDoService.existsById(id)) {
             toDoService.deleteToDoById(id);
-            return ResponseEntity.noContent().build(); // 204 No Content
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body("ToDo with ID " + id + " deleted."); // 202 Request Accepted
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("ToDo with ID " + id + " not found."); // 404 Not Found
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build(); // 204 Not Found
         }
     }
 
+    // Delete all items
     @DeleteMapping("/clearAll")
     private ResponseEntity<String> clearAllToDos() {
+        Long id = toDoService.getSize();
         if (!toDoService.getAllToDos().isEmpty()) {
             toDoService.deleteAllToDos();
-            return ResponseEntity.noContent().build(); // 204 No Content
-        } else return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No ToDos found."); // 404 Not Found
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body("All " + id + " ToDo items are deleted."); // 202 Request Accepted
+        } else return ResponseEntity.status(HttpStatus.NO_CONTENT).body("No ToDos found."); // 404 Not Found
     }
 
+    // get items count
     @GetMapping("/count")
     private Response countToDos() {
         return Response.builder()
                 .size(toDoService.getSize())
+                .build();
+    }
+
+    // Complete one item
+    @GetMapping("/complete")
+    private Response completeToDoById(@RequestParam Long id) {
+        return Response.builder()
+                .size(1L)
+                .toDo(toDoService.completeToDo(id))
                 .build();
     }
 }

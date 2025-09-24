@@ -93,5 +93,14 @@ public class ToDoService {
     public ToDo findRecentToDoByQuery() {
         return toDoRepository.findRecentToDoByQuery();
     }
+
+    public ToDo completeToDo(Long id){
+        ToDo existingToDo = toDoRepository.findById(id).orElse(null);
+        assert existingToDo != null;
+        if(!existingToDo.isCompleted()) {
+            existingToDo.setCompleted(true);
+        }
+        return toDoRepository.save(existingToDo);
+    }
 }
 

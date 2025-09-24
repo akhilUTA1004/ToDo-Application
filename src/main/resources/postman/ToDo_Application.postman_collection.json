@@ -70,6 +70,132 @@
 			]
 		},
 		{
+			"name": "Clear all todos",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/todos/clearAll",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"todos",
+						"clearAll"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get All",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{localhost}}/todos/getAll",
+							"host": [
+								"{{localhost}}"
+							],
+							"path": [
+								"todos",
+								"getAll"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 13 Aug 2024 00:22:11 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"title\": \"Buy groceries\",\n        \"description\": \"Jam, Bread, Eggs\",\n        \"completed\": true\n    },\n    {\n        \"id\": 2,\n        \"title\": \"Buy groceries\",\n        \"description\": \"Buy milk, eggs, and bread from the supermarket\",\n        \"completed\": false\n    },\n    {\n        \"id\": 3,\n        \"title\": \"Complete Spring Boot project\",\n        \"description\": \"Finish the final module and deploy the application\",\n        \"completed\": true\n    },\n    {\n        \"id\": 4,\n        \"title\": \"Read 'Clean Code'\",\n        \"description\": \"Read chapters 1-3 of 'Clean Code' by Robert C. Martin\",\n        \"completed\": false\n    },\n    {\n        \"id\": 5,\n        \"title\": \"Exercise\",\n        \"description\": \"Do a 30-minute workout session\",\n        \"completed\": false\n    },\n    {\n        \"id\": 6,\n        \"title\": \"Plan weekend trip\",\n        \"description\": \"Plan the itinerary for the weekend trip to the mountains\",\n        \"completed\": false\n    },\n    {\n        \"id\": 7,\n        \"title\": \"Organize workspace\",\n        \"description\": \"Clean and organize the home office workspace\",\n        \"completed\": true\n    },\n    {\n        \"id\": 8,\n        \"title\": \"Call plumber\",\n        \"description\": \"Schedule an appointment to fix the kitchen sink\",\n        \"completed\": false\n    },\n    {\n        \"id\": 9,\n        \"title\": \"Attend team meeting\",\n        \"description\": \"Participate in the team meeting at 10 AM\",\n        \"completed\": true\n    },\n    {\n        \"id\": 10,\n        \"title\": \"Update LinkedIn profile\",\n        \"description\": \"Add recent projects and update work experience\",\n        \"completed\": false\n    },\n    {\n        \"id\": 11,\n        \"title\": \"Pay electricity bill\",\n        \"description\": \"Pay the monthly electricity bill online\",\n        \"completed\": true\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "ToDo Count",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/todos/count",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"todos",
+						"count"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "count",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{localhost}}/todos/count",
+							"host": [
+								"{{localhost}}"
+							],
+							"path": [
+								"todos",
+								"count"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 17 Aug 2024 17:40:16 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"size\": 100\n}"
+				}
+			]
+		},
+		{
 			"name": "Actuator Mappings",
 			"request": {
 				"method": "GET",
@@ -344,7 +470,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"title\": \"Buy groceries\",\r\n    \"description\": \"Milk, Bread, Eggs\",\r\n    \"completed\": false\r\n}",
+					"raw": "{\r\n    \"title\": \"Paint a picture\",\r\n    \"description\": \"Create a new painting with watercolors\",\r\n    \"completed\": false\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -424,7 +550,87 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "[\r\n    {\r\n        \"title\": \"Buy groceries\",\r\n        \"description\": \"Buy milk, eggs, and bread from the supermarket\",\r\n        \"completed\": false\r\n    },\r\n    {\r\n        \"title\": \"Complete Spring Boot project\",\r\n        \"description\": \"Finish the final module and deploy the application\",\r\n        \"completed\": true\r\n    },\r\n    {\r\n        \"title\": \"Read 'Clean Code'\",\r\n        \"description\": \"Read chapters 1-3 of 'Clean Code' by Robert C. Martin\",\r\n        \"completed\": false\r\n    },\r\n    {\r\n        \"title\": \"Exercise\",\r\n        \"description\": \"Do a 30-minute workout session\",\r\n        \"completed\": false\r\n    },\r\n    {\r\n        \"title\": \"Plan weekend trip\",\r\n        \"description\": \"Plan the itinerary for the weekend trip to the mountains\",\r\n        \"completed\": false\r\n    },\r\n    {\r\n        \"title\": \"Organize workspace\",\r\n        \"description\": \"Clean and organize the home office workspace\",\r\n        \"completed\": true\r\n    },\r\n    {\r\n        \"title\": \"Call plumber\",\r\n        \"description\": \"Schedule an appointment to fix the kitchen sink\",\r\n        \"completed\": false\r\n    },\r\n    {\r\n        \"title\": \"Attend team meeting\",\r\n        \"description\": \"Participate in the team meeting at 10 AM\",\r\n        \"completed\": true\r\n    },\r\n    {\r\n        \"title\": \"Update LinkedIn profile\",\r\n        \"description\": \"Add recent projects and update work experience\",\r\n        \"completed\": false\r\n    },\r\n    {\r\n        \"title\": \"Pay electricity bill\",\r\n        \"description\": \"Pay the monthly electricity bill online\",\r\n        \"completed\": true\r\n    }\r\n]",
+					"raw": "[\r\n  {\r\n    \"title\": \"Buy groceries\",\r\n    \"description\": \"Buy milk, eggs, and bread from the supermarket\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Complete project report\",\r\n    \"description\": \"Finish the project report and submit it by end of the week\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Read a book\",\r\n    \"description\": \"Read 'The Great Gatsby' by F. Scott Fitzgerald\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Morning exercise\",\r\n    \"description\": \"Complete a 30-minute morning workout session\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Grocery shopping\",\r\n    \"description\": \"Pick up vegetables and fruits from the local market\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Clean the house\",\r\n    \"description\": \"Vacuum the living room and dust the furniture\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Pay utility bills\",\r\n    \"description\": \"Pay electricity, water, and internet bills online\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Watch a movie\",\r\n    \"description\": \"Watch the latest action movie on Netflix\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Cook dinner\",\r\n    \"description\": \"Prepare pasta and garlic bread for dinner\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Attend meeting\",\r\n    \"description\": \"Join the team meeting at 10 AM\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Call the doctor\",\r\n    \"description\": \"Schedule a regular check-up appointment\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Walk the dog\",\r\n    \"description\": \"Take the dog for a walk in the park\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Plan weekend trip\",\r\n    \"description\": \"Plan a weekend trip to the mountains\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Organize workspace\",\r\n    \"description\": \"Clean and arrange the desk in the home office\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Water the plants\",\r\n    \"description\": \"Water the indoor plants in the living room\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Write blog post\",\r\n    \"description\": \"Write a new blog post about the latest tech trends\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Bake a cake\",\r\n    \"description\": \"Bake a chocolate cake for the family\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Do the laundry\",\r\n    \"description\": \"Wash and fold the laundry\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Study for exam\",\r\n    \"description\": \"Prepare for the upcoming math exam\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Visit grandparents\",\r\n    \"description\": \"Spend time with grandparents over the weekend\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Fix the faucet\",\r\n    \"description\": \"Repair the leaking faucet in the kitchen\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Update resume\",\r\n    \"description\": \"Update the resume with recent job experiences\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Meal prep\",\r\n    \"description\": \"Prepare meals for the upcoming week\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Read emails\",\r\n    \"description\": \"Check and respond to work emails\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Plan birthday party\",\r\n    \"description\": \"Organize the birthday party for a friend\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Exercise\",\r\n    \"description\": \"Complete a 30-minute workout session\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Review project plan\",\r\n    \"description\": \"Go over the project plan for the upcoming sprint\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Grocery shopping\",\r\n    \"description\": \"Buy ingredients for the week’s meals\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Write report\",\r\n    \"description\": \"Prepare the monthly performance report\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Morning meditation\",\r\n    \"description\": \"Spend 15 minutes meditating in the morning\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Schedule dentist appointment\",\r\n    \"description\": \"Book a check-up appointment with the dentist\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Clean the car\",\r\n    \"description\": \"Wash and vacuum the car interior\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Organize photos\",\r\n    \"description\": \"Sort and organize digital photos from the vacation\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Pay credit card bill\",\r\n    \"description\": \"Pay the outstanding balance on the credit card\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Call customer service\",\r\n    \"description\": \"Resolve the issue with the internet connection\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Plan workout routine\",\r\n    \"description\": \"Create a new workout routine for the month\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Write thank you notes\",\r\n    \"description\": \"Send thank you notes to colleagues after the event\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Order office supplies\",\r\n    \"description\": \"Replenish office supplies like paper and pens\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Pick up dry cleaning\",\r\n    \"description\": \"Collect clothes from the dry cleaner\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Update blog\",\r\n    \"description\": \"Post a new entry on the personal blog\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Visit the library\",\r\n    \"description\": \"Return books and borrow new ones from the library\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Organize garage\",\r\n    \"description\": \"Clean and declutter the garage\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Prepare presentation\",\r\n    \"description\": \"Create slides for the upcoming meeting\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Buy birthday gift\",\r\n    \"description\": \"Purchase a gift for a friend’s birthday\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Paint the living room\",\r\n    \"description\": \"Repaint the living room walls\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Attend webinar\",\r\n    \"description\": \"Join an online webinar on software development\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Meal planning\",\r\n    \"description\": \"Plan meals for the upcoming week\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Submit expenses\",\r\n    \"description\": \"Submit the expense report for the month\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Practice coding\",\r\n    \"description\": \"Spend an hour practicing coding problems\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Buy new shoes\",\r\n    \"description\": \"Order a pair of running shoes online\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Check on elderly neighbor\",\r\n    \"description\": \"Visit the elderly neighbor to see if they need help\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Organize bookshelf\",\r\n    \"description\": \"Sort and arrange books on the bookshelf\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Write cover letter\",\r\n    \"description\": \"Draft a cover letter for a job application\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Plan a date night\",\r\n    \"description\": \"Organize a date night with a partner\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Update software\",\r\n    \"description\": \"Install the latest updates on the computer\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Fix bicycle\",\r\n    \"description\": \"Repair the flat tire on the bicycle\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Create budget plan\",\r\n    \"description\": \"Set up a budget plan for the next quarter\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Attend yoga class\",\r\n    \"description\": \"Join the evening yoga session at the gym\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Plan family vacation\",\r\n    \"description\": \"Discuss and finalize plans for the family vacation\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Organize kitchen\",\r\n    \"description\": \"Rearrange the kitchen cabinets and drawers\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Backup files\",\r\n    \"description\": \"Create a backup of important files and documents\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Walk in the park\",\r\n    \"description\": \"Take a walk in the park in the evening\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Clean the fridge\",\r\n    \"description\": \"Remove expired items and clean the fridge\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Read news articles\",\r\n    \"description\": \"Read the latest news articles online\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Update phone apps\",\r\n    \"description\": \"Update the apps on the smartphone\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Buy groceries\",\r\n    \"description\": \"Restock the pantry with essential items\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Create photo album\",\r\n    \"description\": \"Organize vacation photos into an album\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Write a poem\",\r\n    \"description\": \"Compose a short poem\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Research new hobby\",\r\n    \"description\": \"Look into taking up a new hobby\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Schedule hair appointment\",\r\n    \"description\": \"Book an appointment at the hair salon\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Pay phone bill\",\r\n    \"description\": \"Pay the monthly phone bill\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Attend networking event\",\r\n    \"description\": \"Go to the local business networking event\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Organize closet\",\r\n    \"description\": \"Sort clothes and organize the closet\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Prepare tax documents\",\r\n    \"description\": \"Gather and organize tax-related documents\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Take car for servicing\",\r\n    \"description\": \"Schedule and take the car for servicing\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Review insurance policy\",\r\n    \"description\": \"Review the terms of the current insurance policy\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Organize a picnic\",\r\n    \"description\": \"Plan a picnic with friends at the park\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Bake cookies\",\r\n    \"description\": \"Bake a batch of chocolate chip cookies\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Buy office chair\",\r\n    \"description\": \"Purchase a new office chair for the home office\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Read a journal\",\r\n    \"description\": \"Read an article from a professional journal\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Clean the backyard\",\r\n    \"description\": \"Rake the leaves and clean the backyard\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Set up a new computer\",\r\n    \"description\": \"Install and configure the new computer\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Write a letter\",\r\n    \"description\": \"Write a letter to an old friend\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Attend art class\",\r\n    \"description\": \"Join the local art class in the evening\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Meditate\",\r\n    \"description\": \"Spend 20 minutes meditating before bed\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Organize office\",\r\n    \"description\": \"Tidy up and organize the home office\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Review bank statements\",\r\n    \"description\": \"Go over the monthly bank statements\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Plan holiday party\",\r\n    \"description\": \"Organize the upcoming holiday party\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Go for a run\",\r\n    \"description\": \"Complete a 5K run in the morning\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Create a budget\",\r\n    \"description\": \"Plan the budget for the next month\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Learn a new recipe\",\r\n    \"description\": \"Try cooking a new dish for dinner\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Renew gym membership\",\r\n    \"description\": \"Renew the annual gym membership\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Organize family photos\",\r\n    \"description\": \"Sort and label the old family photos\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Schedule car maintenance\",\r\n    \"description\": \"Book an appointment for car maintenance\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Write a review\",\r\n    \"description\": \"Write a review for the local restaurant\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Plan a road trip\",\r\n    \"description\": \"Map out a route for the weekend road trip\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Clean up desktop\",\r\n    \"description\": \"Organize the files and folders on the computer desktop\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Study a new language\",\r\n    \"description\": \"Spend 30 minutes learning a new language on Duolingo\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Volunteer at a local shelter\",\r\n    \"description\": \"Sign up to volunteer at the animal shelter this weekend\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Paint a picture\",\r\n    \"description\": \"Create a new painting with watercolors\",\r\n    \"completed\": false\r\n  }\r\n]\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}/todos/createMultipleToDos",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"todos",
+						"createMultipleToDos"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create a record",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Buy groceries\",\r\n    \"description\": \"Milk, Bread, Eggs\",\r\n    \"completed\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{localhost}}/todos",
+							"host": [
+								"{{localhost}}"
+							],
+							"path": [
+								"todos"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 12 Aug 2024 23:46:13 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"title\": \"Buy groceries\",\n    \"description\": \"Milk, Bread, Eggs\",\n    \"completed\": false\n}"
+				}
+			]
+		},
+		{
+			"name": "Create 10 multiple records",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n  {\r\n    \"title\": \"Buy groceries\",\r\n    \"description\": \"Buy milk, eggs, and bread from the supermarket\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Complete Spring Boot project\",\r\n    \"description\": \"Finish the final module and deploy the application\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Read 'Clean Code'\",\r\n    \"description\": \"Read chapters 1-3 of 'Clean Code' by Robert C. Martin\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Exercise\",\r\n    \"description\": \"Do a 30-minute workout session\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Plan weekend trip\",\r\n    \"description\": \"Plan the itinerary for the weekend trip to the mountains\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Organize workspace\",\r\n    \"description\": \"Clean and organize the home office workspace\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Call plumber\",\r\n    \"description\": \"Schedule an appointment to fix the kitchen sink\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Attend team meeting\",\r\n    \"description\": \"Participate in the team meeting at 10 AM\",\r\n    \"completed\": true\r\n  },\r\n  {\r\n    \"title\": \"Update LinkedIn profile\",\r\n    \"description\": \"Add recent projects and update work experience\",\r\n    \"completed\": false\r\n  },\r\n  {\r\n    \"title\": \"Pay electricity bill\",\r\n    \"description\": \"Pay the monthly electricity bill online\",\r\n    \"completed\": true\r\n  }\r\n]",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -583,6 +789,105 @@
 					"body": "{\n    \"id\": 1,\n    \"title\": \"Buy groceries\",\n    \"description\": \"Jam, Bread, Eggs\",\n    \"completed\": true\n}"
 				}
 			]
+		},
+		{
+			"name": "Complete ToDo",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/todos/complete?id=2",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"todos",
+						"complete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Complete ToDo",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{localhost}}/todos/complete?id=2",
+							"host": [
+								"{{localhost}}"
+							],
+							"path": [
+								"todos",
+								"complete"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 24 Sep 2025 00:43:50 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"size\": 1,\n    \"toDo\": {\n        \"id\": 2,\n        \"title\": \"Complete Spring Boot project\",\n        \"description\": \"Finish the final module and deploy the application\",\n        \"completed\": true\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Completed ToDos",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/todos/getCompleted?isCompleted=false",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"todos",
+						"getCompleted"
+					],
+					"query": [
+						{
+							"key": "isCompleted",
+							"value": "false"
+						}
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
