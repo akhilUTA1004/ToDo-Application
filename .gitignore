@@ -15,6 +15,7 @@ target/
 
 ### IntelliJ IDEA ###
 .idea
+.run/
 *.iws
 *.iml
 *.ipr
@@ -32,5 +33,10 @@ build/
 ### VS Code ###
 .vscode/
 
-### Ignoring all the folder starting with '.' ###
-.[a-zA-Z0-9]*/
+### OS / temp files ###
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.swp
