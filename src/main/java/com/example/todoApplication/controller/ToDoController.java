@@ -35,7 +35,6 @@ public class ToDoController {
                 .size(toDoService.getSize())
                 .todos(toDoService.getAllToDos())
                 .build();
-
     }
 
     // get item by id
@@ -115,7 +114,7 @@ public class ToDoController {
     // Delete all items
     @DeleteMapping("/clearAll")
     private ResponseEntity<String> clearAllToDos() {
-        Long id = toDoService.getSize();
+        long id = toDoService.getSize();
         if (!toDoService.getAllToDos().isEmpty()) {
             toDoService.deleteAllToDos();
             return ResponseEntity.status(HttpStatus.ACCEPTED).body("All " + id + " ToDo items are deleted."); // 202 Request Accepted
