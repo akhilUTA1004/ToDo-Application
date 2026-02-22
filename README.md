@@ -19,7 +19,7 @@ Backend ToDo application built with Spring Boot + Spring Data JPA. It exposes a 
 
 ## Tech Stack
 
-- Java 22 (project compiles with `source/target=22` and `--enable-preview`)
+- Java 22
 - Spring Boot 3.3.2
 - Spring Web (REST)
 - Spring Data JPA (persistence)
@@ -30,42 +30,78 @@ Backend ToDo application built with Spring Boot + Spring Data JPA. It exposes a 
 ## Prerequisites
 
 - JDK 22 installed (`java -version` should show 22.x)
-- Maven installed and available in PATH (`mvn -v`)
-- PostgreSQL running locally (recommended), or Docker (optional)
+- Docker Desktop (recommended for local Postgres + running the app via Docker)
+- Maven in PATH (`mvn -v`) if you want to run from the terminal (IntelliJ can also run Maven using its bundled Maven)
+
+## Quick Start (Docker)
+
+Starts PostgreSQL + the API (and an optional Adminer UI).
+
+```powershell
+docker compose up --build -d
+```
+
+Optional: copy `.env.example` to `.env` to override `POSTGRES_USER` / `POSTGRES_PASSWORD` for Docker Compose.
+
+URLs:
+- API: `http://localhost:8080`
+- Actuator health: `http://localhost:8080/actuator/health`
+- Adminer (optional): `http://localhost:8081`
+
+Stop:
+
+```powershell
+docker compose down
+```
 
 ## Configuration
 
-The app is configured in `src/main/resources/application.properties`.
+The app is configured via Spring profiles:
+
+- Base defaults: `src/main/resources/application.properties`
+- Local overrides: `src/main/resources/application-local.properties`
+- UAT overrides: `src/main/resources/application-uat.properties`
+- Prod overrides: `src/main/resources/application-prod.properties`
 
 ### Database (PostgreSQL - default)
 
-By default, the app expects PostgreSQL:
+For local development, the default profile is `local` and the app expects PostgreSQL on your machine:
 
-- URL: `jdbc:postgresql://localhost:5432/todoapp`
+- URL: `jdbc:postgresql://localhost:5432/todoapp_local`
 - Username: `postgres`
 - Password: `abc123`
 
-Create the database before starting the app:
+Create the database(s) before starting the app:
 
 ```sql
-CREATE DATABASE todoapp;
+CREATE DATABASE todoapp_local;
+CREATE DATABASE todoapp_uat;
+CREATE DATABASE todoapp_prod;
 ```
 
-Docker alternative (matches the defaults above):
+Docker alternative (recommended for local; see "Local PostgreSQL (Docker)").
 
-```powershell
-docker run --name todo-postgres -e POSTGRES_DB=todoapp -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=abc123 -p 5432:5432 -d postgres:16
-```
-
-Note: `src/main/resources/data.sql` is executed on startup and currently truncates the `todo` table. If you want to keep data between restarts, disable SQL init by setting `spring.sql.init.mode=never`.
+Note: In the `local` profile, `src/main/resources/data.sql` runs on startup and currently truncates the `todo` table. In `uat`/`prod` profiles, SQL init is disabled by default.
 
 ### Database (H2 - optional)
 
-H2 configuration exists in `src/main/resources/application.properties` but is commented out. To use H2, comment out the PostgreSQL block and uncomment the H2 block.
+For tests, this repo uses an embedded in-memory database (see "Tests"). For running the app with H2 locally, add datasource settings under a dedicated profile (for example `application-h2.properties`) and run with `SPRING_PROFILES_ACTIVE=h2`.
 
 ## How To Run
 
-From the repo root:
+### Run Locally (Manual)
+
+You need a running database for the `local` profile.
+
+Option A: start Postgres with Docker (recommended):
+
+```powershell
+docker compose up -d db
+```
+
+Option B: use your own local Postgres and create `todoapp_local`.
+
+Run the API (from repo root):
 
 ```powershell
 mvn spring-boot:run
@@ -126,9 +162,67 @@ Run tests with:
 mvn test
 ```
 
-The tests are integration-style (`SpringBootTest` with a random port) and expect the configured database to be available.
+The controller tests are integration-style (`SpringBootTest` with a random port). They run under the `test` Spring profile and use an embedded in-memory database via `src/test/resources/application-test.properties`, so they do not require PostgreSQL.
 
 ## Troubleshooting
 
 - `mvn` is not recognized: install Maven and ensure `mvn -v` works, or run the app from your IDE by starting `src/main/java/com/example/todoApplication/ToDoApplication.java`.
-- DB connection errors: ensure PostgreSQL is running and `todoapp` exists, or switch to H2 by updating `src/main/resources/application.properties`.
+- `Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=IBM437`: this comes from an OS environment variable (`JAVA_TOOL_OPTIONS`) and is picked up by the JVM for every run. It is informational, but can cause encoding surprises; prefer `UTF-8` if you don't need IBM437.
+- `Unable to determine Dialect without JDBC metadata`: the app/tests could not connect to the configured database. Start Postgres (or run tests using the `test` profile).
+## Spring Profiles (local/UAT/PROD)
+
+- Default profile is `local` (`src/main/resources/application.properties:6`).
+- Run locally with: `SPRING_PROFILES_ACTIVE=local`
+- Run in UAT with: `SPRING_PROFILES_ACTIVE=uat`
+- Run in PROD with: `SPRING_PROFILES_ACTIVE=prod`
+
+Environment variables used in UAT/PROD:
+- `SPRING_DATASOURCE_URL`
+- `SPRING_DATASOURCE_USERNAME`
+- `SPRING_DATASOURCE_PASSWORD`
+- `CORS_ALLOWED_ORIGIN_PATTERNS` (optional)
+
+## Local PostgreSQL (Docker)
+
+This repo uses Docker Compose to run a local PostgreSQL server (one server instance) and optionally an Adminer web UI.
+
+How the Postgres container maps to "server" and "databases":
+- The `db` service in `docker-compose.yml` runs a single PostgreSQL server process inside a container.
+- That one server can host many databases at the same time (for example `todoapp_local`, `todoapp_uat`, `todoapp_prod`).
+- The container is exposed to your Windows host on `localhost:5432`, so tools on your machine (your app, psql, DBeaver) connect to it like a normal local server.
+- Data persists in the named volume `postgres_data`. Container restarts do not reset your DBs.
+
+Why/how databases get created automatically:
+- The official `postgres` image runs any scripts in `/docker-entrypoint-initdb.d` only when it initializes a brand-new empty data directory (first time the volume is created).
+- This repo mounts `docker/postgres/initdb/01-create-databases.sh` into that folder (see `docker-compose.yml`). On first init it creates:
+  - `todoapp_local`
+  - `todoapp_uat`
+  - `todoapp_prod`
+- If you already have an existing `postgres_data` volume, the init scripts will not run again. In that case, create DBs manually (commands below).
+
+Connect from the Spring Boot app (default `local` profile already uses this):
+- JDBC URL: `jdbc:postgresql://localhost:5432/todoapp_local`
+- Username: `postgres`
+- Password: `abc123`
+
+Start the local server:
+- `docker compose up -d db` (Postgres only)
+- `docker compose up -d` (Postgres + API + Adminer)
+
+Adminer UI (optional):
+- Open `http://localhost:8081`
+- In Adminer, the "Server" should be `db` because Adminer runs in a container and connects to Postgres over the Compose network.
+
+Create the databases manually (if the volume already existed):
+- `docker compose exec db psql -U postgres -c "CREATE DATABASE todoapp_local;"`
+- `docker compose exec db psql -U postgres -c "CREATE DATABASE todoapp_uat;"`
+- `docker compose exec db psql -U postgres -c "CREATE DATABASE todoapp_prod;"`
+
+Verify what exists:
+- `docker compose exec db psql -U postgres -c "\\l"`
+
+Switch which DB the app uses (local machine):
+- Set `SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/todoapp_uat` (or `_local`, `_prod`)
+
+Danger zone:
+- `docker compose down -v` deletes the `postgres_data` volume and wipes all databases/data.
